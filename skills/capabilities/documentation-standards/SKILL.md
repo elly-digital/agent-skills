@@ -1,37 +1,37 @@
 ---
 name: documentation-standards
-description: Write or review structured project documentation, decisions, stories, tasks, status summaries, and review records for clarity, concision, traceability, and semantic consistency.
+description: Escreva ou revise documentação estruturada de projetos, decisões, histórias, tarefas, resumos de status e registros de revisão com clareza, concisão, rastreabilidade e consistência semântica.
 ---
 
 # Documentation Standards
 
-## Apply semantic boundaries
+## Separação das responsabilidades semânticas
 
-- Status: one value from the artifact's defined lifecycle. Put explanations, next actions and blockers in their own sections.
-- Context: the facts or problem motivating the work.
-- Objective: the outcome to achieve.
-- Decision: the selected solution, its applicable conditions and material rationale.
-- Scope: the deliverables and boundaries.
-- Acceptance criteria: observable evidence that the outcome is satisfied.
-- Blocker: an actual impediment, its impact and the condition that resolves it.
-- Evidence: observed results and relevant source references. Distinguish facts from assumptions and proposals.
+- Status: um único valor do ciclo de vida definido para o artefato. Registre explicações, próximas ações e impedimentos em suas próprias seções.
+- Contexto: os fatos ou o problema que motivam o trabalho.
+- Objetivo: o resultado a alcançar.
+- Decisão: a solução escolhida, suas condições de aplicação e a justificativa relevante.
+- Escopo: as entregas e fronteiras do trabalho.
+- Critérios de aceite: evidências observáveis de que o resultado foi alcançado.
+- Impedimento: uma dificuldade real que impede o avanço, seu impacto e a condição para resolvê-la.
+- Evidências: resultados observados e referências relevantes às fontes. Diferencie fatos de suposições e propostas.
 
-Include only sections useful to the artifact. Keep indexes and directly related summaries consistent with the authoritative record.
+Inclua somente as seções úteis ao artefato. Mantenha os índices e resumos diretamente relacionados consistentes com o registro oficial.
 
-## Write decisions affirmatively
+## Redação assertiva das decisões
 
-State what will happen, who or what owns the behavior, and under which conditions. Use precise subjects and verbs. Leave alternatives in a trade-off section only when they explain a material choice. Keep explicit exclusions when needed to enforce security, architecture, or scope.
+Declare o que será feito, quem ou o que é responsável pelo comportamento e em quais condições. Utilize sujeitos e verbos precisos. Registre alternativas em uma seção de avaliação de opções somente quando explicarem uma escolha relevante. Preserve exclusões explícitas quando necessárias para assegurar segurança, arquitetura ou escopo.
 
-Before: "We will not query the database on every request or call the identity provider to validate every token."
+Antes: "Não consultaremos o banco de dados a cada requisição nem chamaremos o provedor de identidade para validar cada token."
 
-After: "The API validates the token signature and expiration locally using the issuer's public keys." (Use only if this is the approved decision; record additional required validation separately.)
+Depois: "A API valida localmente a assinatura e a expiração do token utilizando as chaves públicas do emissor." (Utilize somente se essa for a decisão aprovada; registre separadamente outras validações obrigatórias.)
 
-If a decision remains open, label it as a proposal or open question with an owner and resolution condition; never convert a guess into a decision.
+Quando uma decisão estiver em aberto, identifique-a como proposta ou questão pendente, com responsável e condição para sua resolução. Uma suposição não constitui uma decisão.
 
-## Record time only when meaningful
+## Relevância das datas
 
-Use Git history for routine creation, edit and decision timestamps. Retain dates that change interpretation or operations: deadlines, expiry, effective dates, observation windows, incident chronology, or mandatory audit requirements. Keep exact commit or review references when they identify evidence rather than merely duplicate edit history.
+Utilize o histórico do Git para datas rotineiras de criação, alteração e decisão. Preserve datas que alterem a interpretação ou a operação, como prazos, expiração, vigência, períodos de observação, cronologia de incidentes ou requisitos obrigatórios de auditoria. Mantenha as referências exatas de commits ou revisões quando identificarem evidências em vez de simplesmente duplicar o histórico de alterações.
 
-## Final check
+## Verificação final
 
-Read each field for its intended purpose. Replace narrative statuses, redundant prohibitions and repeated explanations. Confirm that each decision can be understood and executed without the conversation that produced it.
+Revise cada campo conforme sua finalidade. Substitua status narrativos, proibições redundantes e explicações repetidas. Confirme que cada decisão pode ser compreendida e executada sem acesso à conversa que a originou.
