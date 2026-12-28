@@ -50,5 +50,9 @@ jobs:
           while IFS= read -r -d '' skill; do
             name="$(basename "$(dirname "$skill")")"
             test -s ".agents/skills/$name/SKILL.md"
-            cmp "$skill" ".agents/skills/$name/SKILL.md"
+            skill_dir="$(dirname "$skill")"
+            while IFS= read -r -d '' file; do
+              relative="${file#"$skill_dir/"}"
+              cmp "$file" ".agents/skills/$name/$relative"
+            done < <(find "$skill_dir" -type f -print0)
           done < <(find "$GITHUB_WORKSPACE/skills" -name SKILL.md -print0)

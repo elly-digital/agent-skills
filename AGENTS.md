@@ -21,6 +21,8 @@ Carregue a Skill do papel instalado pelo nome; ao trabalhar neste repositório, 
 - Mantenha os papéis focados em responsabilidades, limites de atuação e seleção de capacidades; concentre os procedimentos reutilizáveis nas capacidades.
 - Escreva o conteúdo metodológico das Skills, o README.md e o AGENTS.md em português do Brasil (PT-BR). Mantenha em inglês os nomes de papéis e Skills, identificadores de status, código e scripts. Os nomes das Skills devem ser únicos em todo o catálogo e idênticos aos nomes de seus diretórios.
 - Preserve as políticas específicas do projeto no AGENTS.md consumidor. O conteúdo público deve conter somente informações adequadas à distribuição pública, sem credenciais, detalhes internos ou links privados.
+- Mantenha o `SKILL.md` como entrada concisa, com regras essenciais e links diretos para referências temáticas em `references/`. Carregue somente a referência que resolve a necessidade atual.
+- Ao identificar um novo problema recorrente, amplie a referência responsável ou acrescente uma referência temática quando houver uma responsabilidade distinta. Atualize o roteamento no `SKILL.md`; evite duplicação normativa e subdivisões sem necessidade.
 - Atualize o catálogo no README ao adicionar, renomear ou remover uma Skill.
 - Execute `python3 scripts/validate_skills.py` antes de abrir um PR. Utilize uma branch dedicada à revisão; mantenha a main como fonte de distribuição aceita. A aprovação humana e o merge são etapas distintas da abertura do PR.
 - Inclua as linhas de atribuição `Agent: <identifier>` e `Role: <active role>` nos commits criados por agentes.

@@ -35,6 +35,17 @@ Utilize `npx skills update` para atualizar as Skills instaladas. Para tornar a i
 | [documentation-standards](skills/capabilities/documentation-standards/SKILL.md) | Responsabilidade semântica dos campos, decisões assertivas e evidências relevantes |
 | [workflow-governance](skills/capabilities/workflow-governance/SKILL.md) | Estados controlados, transições e etapas de aprovação |
 
+## Organização das capacidades
+
+O `SKILL.md` de cada capacidade reúne regras essenciais e indica quando consultar os arquivos temáticos de `references/`. O agente carrega apenas a referência relevante. Ao evoluir uma regra operacional, altere sua referência responsável; crie novas referências somente para temas distintos e mantenha os links de entrada atualizados.
+
+- [Estados e transições](skills/capabilities/workflow-governance/references/states.md)
+- [Aprovação pela branch principal](skills/capabilities/workflow-governance/references/refinement-approval.md)
+- [Execução e revisão](skills/capabilities/workflow-governance/references/execution-review.md)
+- [Responsabilidade dos campos](skills/capabilities/documentation-standards/references/semantic-fields.md)
+- [Redação assertiva](skills/capabilities/documentation-standards/references/decision-writing.md)
+- [Relevância temporal e evidências](skills/capabilities/documentation-standards/references/time-and-evidence.md)
+
 ## Adoção em um projeto
 
 Copie as regras de roteamento do [AGENTS.md](AGENTS.md) para o AGENTS.md do seu projeto, preservando os papéis específicos, a arquitetura, as etapas de aprovação e as convenções do repositório. Selecione o papel pela intenção da solicitação e carregue apenas as capacidades exigidas pela atividade. O papel é um ponto de entrada, não uma sequência obrigatória nem uma ampliação de autoridade.
