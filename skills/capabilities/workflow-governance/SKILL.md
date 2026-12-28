@@ -1,34 +1,22 @@
 ---
 name: workflow-governance
-description: Define or apply artifact lifecycles and transitions for stories, tasks, reviews, and approvals; normalize statuses and distinguish planned dependencies from actual blockers.
+description: Defina ou aplique ciclos de vida e transições de histórias, tarefas, revisões e aprovações, padronizando status e distinguindo dependências planejadas de impedimentos reais.
 ---
 
 # Workflow Governance
 
-## Identify the governing lifecycle
+## Regras essenciais
 
-Use the project's authoritative vocabulary and transition rules. When a lifecycle is undefined, propose a controlled vocabulary for human approval before normalizing existing records. A status is a single machine-readable state, not a progress report.
+- Utilize os estados e transições oficiais do projeto; quando não definidos, proponha o vocabulário controlado antes de migrar registros.
+- Trate status como um único valor. Separe dependências planejadas, impedimentos, evidências e resultados de revisão.
+- Diferencie aprovação do refinamento, execução, aceite da implementação e operação em produção.
+- Quando o projeto adotar a integração à branch principal como aprovação do refinamento, a presença da revisão do artefato na branch principal é evidência suficiente da aprovação. Derive esse estado do Git; dispense PR, commit ou ajuste direto na principal exclusivamente para registrar essa aprovação.
+- Atualize estados de execução e índices diretamente afetados junto à mudança de trabalho que os justifica. Preserve a autoridade humana, os checkpoints e a política de branches do projeto.
 
-Suggested default for delivery artifacts when no project policy exists:
+## Referências sob demanda
 
-| Status | Meaning |
+| Quando consultar | Referência |
 |---|---|
-| draft | Work is being defined. |
-| ready-for-review | Definition is complete and awaiting approval. |
-| approved | Authorized for execution. |
-| in-progress | Execution has started. |
-| blocked | An unresolved impediment prevents the next permitted action. |
-| ready-for-validation | Execution is complete and awaits the required validation or review. |
-| completed | Acceptance criteria and required approvals are satisfied. |
-| cancelled | Work was intentionally discontinued. |
-
-Typical transitions: draft → ready-for-review → approved → in-progress → ready-for-validation → completed. Return to draft for refinement changes or in-progress for implementation corrections. Move to blocked only for a genuine impediment; record the previous state, cause, owner or decision needed, and unblock condition separately. Resume the relevant prior state when resolved. Cancellation requires the applicable authority.
-
-## Apply the lifecycle
-
-- Keep refinement approval, execution progress and implementation acceptance distinct. Use the project's authorized checkpoint (for example, an approved definition merged to the default branch).
-- Mark work complete only after required evidence and acceptance are available.
-- Record planned dependencies and execution order separately from status; a future task waiting its planned turn is not automatically blocked.
-- Apply review outcomes as a separate controlled field when required; record exact reviewed revision and actionable findings.
-- Update the authoritative artifact and directly affected indexes together. Do not invent approval, merge or deployment evidence.
-- Preserve the project's human checkpoints and branch policy. When authorized to commit on behalf of a user, follow their attribution convention and distinguish commits from review, merge and deployment.
+| Definir, interpretar ou atualizar status e transições | [Estados e transições](references/states.md) |
+| Avaliar aprovação de refinamento, iniciar execução ou revisar um PR de status | [Aprovação e branch principal](references/refinement-approval.md) |
+| Registrar validação, Code Review ou conclusão de trabalho | [Execução e revisão](references/execution-review.md) |

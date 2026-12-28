@@ -1,37 +1,22 @@
 ---
 name: documentation-standards
-description: Write or review structured project documentation, decisions, stories, tasks, status summaries, and review records for clarity, concision, traceability, and semantic consistency.
+description: Escreva ou revise documentação estruturada de projetos, decisões, histórias, tarefas, resumos de status e registros de revisão com clareza, concisão, rastreabilidade e consistência semântica.
 ---
 
 # Documentation Standards
 
-## Apply semantic boundaries
+## Regras essenciais
 
-- Status: one value from the artifact's defined lifecycle. Put explanations, next actions and blockers in their own sections.
-- Context: the facts or problem motivating the work.
-- Objective: the outcome to achieve.
-- Decision: the selected solution, its applicable conditions and material rationale.
-- Scope: the deliverables and boundaries.
-- Acceptance criteria: observable evidence that the outcome is satisfied.
-- Blocker: an actual impediment, its impact and the condition that resolves it.
-- Evidence: observed results and relevant source references. Distinguish facts from assumptions and proposals.
+- Cada campo deve cumprir uma responsabilidade semântica. Utilize status concisos e vocabulário controlado, conforme o ciclo de vida do projeto.
+- Priorize a solução escolhida e condições de aplicação. Preserve restrições explícitas quando tiverem valor para segurança, arquitetura ou escopo.
+- Registre datas e referências somente quando acrescentarem valor operacional, de negócio, técnico ou de auditoria além do histórico do Git.
+- Mantenha os artefatos e índices diretamente relacionados coerentes; diferencie fatos, suposições, propostas e decisões.
+- Antes de concluir, remova explicações repetidas e confirme que as decisões podem ser compreendidas e executadas sem a conversa de origem.
 
-Include only sections useful to the artifact. Keep indexes and directly related summaries consistent with the authoritative record.
+## Referências sob demanda
 
-## Write decisions affirmatively
-
-State what will happen, who or what owns the behavior, and under which conditions. Use precise subjects and verbs. Leave alternatives in a trade-off section only when they explain a material choice. Keep explicit exclusions when needed to enforce security, architecture, or scope.
-
-Before: "We will not query the database on every request or call the identity provider to validate every token."
-
-After: "The API validates the token signature and expiration locally using the issuer's public keys." (Use only if this is the approved decision; record additional required validation separately.)
-
-If a decision remains open, label it as a proposal or open question with an owner and resolution condition; never convert a guess into a decision.
-
-## Record time only when meaningful
-
-Use Git history for routine creation, edit and decision timestamps. Retain dates that change interpretation or operations: deadlines, expiry, effective dates, observation windows, incident chronology, or mandatory audit requirements. Keep exact commit or review references when they identify evidence rather than merely duplicate edit history.
-
-## Final check
-
-Read each field for its intended purpose. Replace narrative statuses, redundant prohibitions and repeated explanations. Confirm that each decision can be understood and executed without the conversation that produced it.
+| Quando consultar | Referência |
+|---|---|
+| Escrever ou revisar campos, status e seções de artefatos | [Responsabilidade dos campos](references/semantic-fields.md) |
+| Formular decisões, restrições e questões em aberto | [Redação assertiva](references/decision-writing.md) |
+| Avaliar datas, referências e evidências | [Relevância temporal e evidências](references/time-and-evidence.md) |

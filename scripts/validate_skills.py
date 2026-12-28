@@ -38,6 +38,14 @@ def validate():
             errors.append(f"{rel}: expected a nonempty plain description of at most 1024 characters")
         if not front[2].strip():
             errors.append(f"{rel}: missing skill instructions")
+        # Each topical reference must be reachable directly from its entry point.
+        refs = set(re.findall(r"\]\((references/[^)#]+\.md)(?:#[^)]*)?\)", front[2]))
+        reference_root = path.parent / "references"
+        actual = {p.relative_to(path.parent).as_posix() for p in reference_root.rglob("*.md")}
+        for missing in sorted(refs - actual):
+            errors.append(f"{rel}: missing reference {missing}")
+        for orphan in sorted(actual - refs):
+            errors.append(f"{rel}: unlinked reference {orphan}")
     if not paths:
         errors.append("No skills found")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")

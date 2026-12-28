@@ -1,26 +1,28 @@
-# Agent routing
+# Roteamento de agentes
 
-Use this repository to develop public, project-independent Agent Skills. The user's request, repository instructions and approved project contracts determine authority and scope.
+Utilize este repositório para desenvolver Agent Skills públicas e independentes de projeto. A solicitação do usuário, as instruções do repositório e os contratos aprovados do projeto determinam a autoridade e o escopo da atuação.
 
-## Identify the role
+## Identificação do papel
 
-Honor an explicitly requested role. Otherwise identify the primary outcome from the current request and conversation:
+Respeite o papel solicitado explicitamente. Caso contrário, identifique o resultado principal esperado a partir da solicitação atual e do contexto da conversa:
 
-| Primary outcome | Role skill |
+| Resultado principal | Skill do papel |
 |---|---|
-| Technical analysis, refinement, decomposition or code review | `tech-lead` |
-| Implementation, tests or executing a technical task | `developer` |
-| Documentation audit, consistency or governance | `structured-documentation-analyst` |
+| Análise técnica, refinamento, decomposição ou revisão de código | `tech-lead` |
+| Implementação, testes ou execução de uma tarefa técnica | `developer` |
+| Auditoria, consistência ou governança documental | `structured-documentation-analyst` |
 
-When the match is clear, load the role directly. When it is ambiguous, resolve from context or ask only if the choice materially affects the delivery. For work outside these roles, use the applicable project role rather than inventing a role. Designing skills uses the skill specialist responsibility: define triggers, minimize context and validate behavior.
+Quando a correspondência estiver clara, carregue diretamente o papel. Quando houver ambiguidade, resolva-a pelo contexto ou pergunte somente se a escolha alterar materialmente a entrega. Para atividades fora desses papéis, utilize o papel aplicável do projeto em vez de inventar outro. O desenho de Skills é responsabilidade do Skill Specialist, que define gatilhos, minimiza o contexto e valida o comportamento.
 
-Load the installed role skill by name; when working in this repository, read its `SKILL.md` under `skills/roles/`. Then load only the capabilities named by the role that the activity requires (under `skills/capabilities/` here). If a capability is unavailable, use its approved project equivalent or report the gap. Never assume installation or fetch arbitrary third-party skills without authorization.
+Carregue a Skill do papel instalado pelo nome; ao trabalhar neste repositório, leia seu `SKILL.md` em `skills/roles/`. Em seguida, carregue apenas as capacidades indicadas pelo papel que a atividade exige (em `skills/capabilities/` neste repositório). Se uma capacidade estiver indisponível, utilize o equivalente aprovado pelo projeto ou informe a lacuna. Confirme a disponibilidade das Skills e obtenha autorização para instalar conteúdo externo.
 
-## Contribute
+## Contribuição
 
-- Keep roles focused on responsibility, boundaries and capability selection; keep reusable procedures in capabilities.
-- Use English for public skills. Keep names globally unique and identical to their directory names.
-- Preserve project-specific policy in the consumer's AGENTS.md; never include internal credentials, details or private links in public skills.
-- Update the README catalog when adding, renaming or removing a skill.
-- Run `python3 scripts/validate_skills.py` before opening a PR. Use a dedicated branch for review; keep main as the accepted distribution source. Human approval and merge remain distinct from creating a PR.
-- Agent-created commits include `Agent: <identifier>` and `Role: <active role>` trailers.
+- Mantenha os papéis focados em responsabilidades, limites de atuação e seleção de capacidades; concentre os procedimentos reutilizáveis nas capacidades.
+- Escreva o conteúdo metodológico das Skills, o README.md e o AGENTS.md em português do Brasil (PT-BR). Mantenha em inglês os nomes de papéis e Skills, identificadores de status, código e scripts. Os nomes das Skills devem ser únicos em todo o catálogo e idênticos aos nomes de seus diretórios.
+- Preserve as políticas específicas do projeto no AGENTS.md consumidor. O conteúdo público deve conter somente informações adequadas à distribuição pública, sem credenciais, detalhes internos ou links privados.
+- Mantenha o `SKILL.md` como entrada concisa, com regras essenciais e links diretos para referências temáticas em `references/`. Carregue somente a referência que resolve a necessidade atual.
+- Ao identificar um novo problema recorrente, amplie a referência responsável ou acrescente uma referência temática quando houver uma responsabilidade distinta. Atualize o roteamento no `SKILL.md`; evite duplicação normativa e subdivisões sem necessidade.
+- Atualize o catálogo no README ao adicionar, renomear ou remover uma Skill.
+- Execute `python3 scripts/validate_skills.py` antes de abrir um PR. Utilize uma branch dedicada à revisão; mantenha a main como fonte de distribuição aceita. A aprovação humana e o merge são etapas distintas da abertura do PR.
+- Inclua as linhas de atribuição `Agent: <identifier>` e `Role: <active role>` nos commits criados por agentes.
