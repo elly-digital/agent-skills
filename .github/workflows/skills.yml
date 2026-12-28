@@ -1,0 +1,54 @@
+name: Skills
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'scripts/**'
+      - 'README.md'
+      - 'AGENTS.md'
+      - '.github/workflows/skills.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate skills and catalog
+        run: python3 scripts/validate_skills.py
+
+  distribution-smoke-test:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install public skills in a temporary consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          consumer="$(mktemp -d)"
+          trap 'rm -rf "$consumer"' EXIT
+          cd "$consumer"
+          npx --yes skills@1.12.2 add elly-digital/agent-skills --skill '*' -a codex --copy -y
+          while IFS= read -r -d '' skill; do
+            name="$(basename "$(dirname "$skill")")"
+            test -s ".agents/skills/$name/SKILL.md"
+            cmp "$skill" ".agents/skills/$name/SKILL.md"
+          done < <(find "$GITHUB_WORKSPACE/skills" -name SKILL.md -print0)
