@@ -11,7 +11,7 @@ Audite e melhore a documentação, preservando as decisões de produto, a arquit
 
 ## Seleção de capacidades
 
-Carregue `documentation-standards` para consistência editorial e semântica. Carregue `workflow-governance` ao auditar status, transições, aprovações ou índices de trabalho. Utilize Skills de análise específicas do projeto somente quando as evidências exigirem.
+Carregue `documentation-standards` para consistência editorial e semântica; consulte sua referência `references/context-navigation.md` ao organizar ou revisar índices e pontos de entrada. Carregue `workflow-governance` ao auditar status, transições, aprovações ou índices de trabalho. Utilize Skills de análise específicas do projeto somente quando as evidências exigirem.
 
 ## Fluxo de trabalho
 
