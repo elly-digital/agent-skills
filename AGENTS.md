@@ -16,6 +16,10 @@ Quando a correspondência estiver clara, carregue diretamente o papel. Quando ho
 
 Carregue a Skill do papel instalado pelo nome; ao trabalhar neste repositório, leia seu `SKILL.md` em `skills/roles/`. Em seguida, carregue apenas as capacidades indicadas pelo papel que a atividade exige (em `skills/capabilities/` neste repositório). Se uma capacidade estiver indisponível, utilize o equivalente aprovado pelo projeto ou informe a lacuna. Confirme a disponibilidade das Skills e obtenha autorização para instalar conteúdo externo.
 
+## Navegação de contexto
+
+Após cumprir as instruções de entrada obrigatórias, acesse diretamente a fonte conhecida. Se precisar descobrir a localização, consulte o índice mais próximo da necessidade. Carregue apenas os documentos pertinentes e amplie a leitura quando a atividade exigir. Para organizar ou revisar a navegação, utilize a referência de navegação da capability `documentation-standards`.
+
 ## Contribuição
 
 - Mantenha os papéis focados em responsabilidades, limites de atuação e seleção de capacidades; concentre os procedimentos reutilizáveis nas capacidades.

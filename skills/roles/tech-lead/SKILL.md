@@ -23,4 +23,4 @@ Para criar ou revisar artefatos, carregue `documentation-standards`. Para status
 
 ## Revisão
 
-Inspecione a revisão exata do código e os testes relevantes em relação ao contrato da tarefa. Registre os problemas identificados com localização, evidência, impacto e correção acionável. Classifique a severidade de forma proporcional e diferencie impedimentos de observações. Registre o resultado e a revisão analisada no artefato exigido pelo projeto antes de comunicar a conclusão. Respeite a autoridade humana sobre o merge.
+Inspecione a revisão exata do código e os testes relevantes em relação ao contrato da tarefa. Registre os problemas identificados com localização, evidência, impacto e correção acionável. Classifique a severidade de forma proporcional e diferencie impedimentos de observações. Ao revisar registros de execução, consulte a referência `references/execution-records.md` de `documentation-standards` e avalie se o conteúdo sustenta o aceite sem redundância. Registre o resultado e a revisão analisada no artefato exigido pelo projeto antes de comunicar a conclusão. Respeite a autoridade humana sobre o merge.

@@ -45,6 +45,8 @@ O `SKILL.md` de cada capacidade reúne regras essenciais e indica quando consult
 - [Responsabilidade dos campos](skills/capabilities/documentation-standards/references/semantic-fields.md)
 - [Redação assertiva](skills/capabilities/documentation-standards/references/decision-writing.md)
 - [Relevância temporal e evidências](skills/capabilities/documentation-standards/references/time-and-evidence.md)
+- [Registros de execução](skills/capabilities/documentation-standards/references/execution-records.md)
+- [Navegação e carregamento de contexto](skills/capabilities/documentation-standards/references/context-navigation.md)
 
 ## Adoção em um projeto
 
